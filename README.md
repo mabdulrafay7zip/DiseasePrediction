@@ -66,10 +66,11 @@ Results are printed in the terminal and saved to `outputs/` (plots + `metrics.js
 
 ## Interpreting the output
 
-- First run prints `Downloading Pima Indians Diabetes dataset...` and `Saved cached copy to data/pima_diabetes.csv`; later runs print `Loading cached dataset: ...` instead and work offline.
-- - The next lines report `Dataset shape: (768, 9)` and the outcome distribution (`0 = no diabetes, 1 = diabetes`).
-  - - Each model prints a `--- <Model> ---` block with its full classification report (precision, recall and F1 for both "No diabetes" and "Diabetes"); the Results table above quotes the diabetes class only.
-    - - The run ends with a `=== Summary ===` table comparing all three models, and `Plots and metrics saved in: outputs/`.
+- First run prints `Downloading Pima Indians Diabetes dataset...` (plus the source URL) and `Saved cached copy to <path>/data/pima_diabetes.csv`; later runs print `Loading cached dataset: ...` instead and work offline.
+- The next lines report `Dataset shape: (768, 9)` and `Outcome distribution: {0: 500, 1: 268}  (1 = diabetes)`.
+- Each model prints a `--- <Model> ---` block with its full classification report (precision, recall and F1 for both "No diabetes" and "Diabetes"); the Results table above quotes the diabetes class only.
+- The run ends with a `=== Summary ===` table comparing all three models, and `Plots and metrics saved in: outputs/`.
+- The confusion-matrix plots read rows = actual outcome, columns = predicted outcome (labels "No diabetes" / "Diabetes"); `outputs/metrics.json` holds only each model's accuracy, precision, recall and F1-score — the per-class report is terminal output only.
 
 ## Project Structure
 ```
