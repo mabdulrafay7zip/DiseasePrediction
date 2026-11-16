@@ -71,6 +71,15 @@ Results are printed in the terminal and saved to `outputs/` (plots + `metrics.js
 - Each model prints a `--- <Model> ---` block with its full classification report (precision, recall and F1 for both "No diabetes" and "Diabetes"); the Results table above quotes the diabetes class only.
 - The run ends with a `=== Summary ===` table comparing all three models, and `Plots and metrics saved in: outputs/`.
 - The confusion-matrix plots read rows = actual outcome, columns = predicted outcome (labels "No diabetes" / "Diabetes"); `outputs/metrics.json` holds only each model's accuracy, precision, recall and F1-score — the per-class report is terminal output only.
+- `outputs/feature_distributions.png` is 8 histograms in a 2 × 4 grid, one per
+  feature with 25 bins, with the two outcomes overlaid in different colours —
+  read each panel by comparing where the two colours separate (that feature
+  carries signal) versus where they overlap (it carries little). The
+  physiologically impossible zeros in Glucose, Blood Pressure, Skin Thickness, 
+  Insulin and BMI are dropped before plotting, the same cleaning as training,
+  so no zero-spike distorts the shapes. The clearest shift is Glucose
+  (mean ≈ 111 for no diabetes vs ≈ 142 for diabetes); BMI is also higher on
+  average (≈ 31 vs ≈ 35).
 
 ## Project Structure
 ```
