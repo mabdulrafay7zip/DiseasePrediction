@@ -71,6 +71,14 @@ Results are printed in the terminal and saved to `outputs/` (plots + `metrics.js
 - Each model prints a `--- <Model> ---` block with its full classification report (precision, recall and F1 for both "No diabetes" and "Diabetes"); the Results table above quotes the diabetes class only.
 - The run ends with a `=== Summary ===` table comparing all three models, and `Plots and metrics saved in: outputs/`.
 - The confusion-matrix plots read rows = actual outcome, columns = predicted outcome (labels "No diabetes" / "Diabetes"); `outputs/metrics.json` holds only each model's accuracy, precision, recall and F1-score — the per-class report is terminal output only.
+- `outputs/model_comparison.png` is a grouped bar chart — one group per
+  model, four bars each (accuracy, precision, recall and F1, all on a 0–1
+  scale; all but accuracy are for the diabetes class). Read it left to
+  right: Logistic Regression is shortest on every bar, while Random Forest
+  and SVM are near-identical (accuracy tied at 0.7403), with SVM's F1 bar a
+  touch taller (0.6000 vs 0.5918). The short recall bars (0.50–0.56 for all
+  three models) are the chart's main story — the same recall weakness the
+  Results table notes.
 - `outputs/feature_distributions.png` is 8 histograms in a 2 × 4 grid, one per
   feature with 25 bins, with the two outcomes overlaid in different colours —
   read each panel by comparing where the two colours separate (that feature
